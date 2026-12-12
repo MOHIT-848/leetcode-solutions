@@ -1,17 +1,17 @@
-import java.util.*;
 class Solution {
     public long maxProduct(int[] nums) {
-        for(int i =0;i<nums.length;i++){
-            nums[i]= Math.abs(nums[i]);
-        }
-        Arrays.sort(nums);
-        long prod=1;
-        for(int i= nums.length-1;i>=nums.length-3;i--){
-            if(i==nums.length-3){
-                nums[i]=100000;
+        long max1 = 0, max2 = 0;
+
+        for (int num : nums) {
+            long val = Math.abs((long) num);
+            if (val > max1) {
+                max2 = max1;
+                max1 = val;
+            } else if (val > max2) {
+                max2 = val;
             }
-            prod*=nums[i];
         }
-        return prod;
+
+        return 100_000L * max1 * max2;
     }
 }
